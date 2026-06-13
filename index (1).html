@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First Live Website</title>
+  <style>
+    :root {
+      --primary: #48668b;
+      --secondary: #cfab6e;
+      --accent: #773a3c;
+      --dark: #263447;
+      --light: #f8f5ef;
+      --white: #ffffff;
+      --gray: #6e6d6d;
+      --shadow: 0 15px 35px rgba(38, 52, 71, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #fffaf0, #eef5ff);
+      color: var(--dark);
+      line-height: 1.6;
+      transition: all 0.4s ease;
+    }
+
+    header {
+      padding: 28px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 70px 8% 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+      gap: 42px;
+    }
+
+    .hero-card, .panel, .playground {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(72, 102, 139, 0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.3rem, 6vw, 4.9rem);
+      line-height: 1.02;
+      margin-bottom: 22px;
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      font-size: 1.15rem;
+      color: var(--gray);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button, .fake-button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 8px 18px rgba(72, 102, 139, 0.25);
+    }
+
+    button:hover, .fake-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(72, 102, 139, 0.32);
+    }
+
+    button.secondary {
+      background: var(--secondary);
+      color: #2f2615;
+    }
+
+    button.accent {
+      background: var(--accent);
+    }
+
+    .hero-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: var(--secondary);
+      opacity: 0.18;
+      border-radius: 50%;
+      top: -60px;
+      right: -50px;
+    }
+
+    .hero-card h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .hero-card li {
+      background: #f7f2e8;
+      margin: 10px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 52px 8%;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      font-size: 1.08rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      padding: 24px;
+      transition: transform 0.25s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-6px);
+    }
+
+    .panel .icon {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .panel h3 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .panel p {
+      color: var(--gray);
+    }
+
+    .playground {
+      padding: 28px;
+      text-align: center;
+    }
+
+    #magicText {
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      margin: 20px auto;
+      max-width: 900px;
+      transition: all 0.35s ease;
+    }
+
+    #counter {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #f7f2e8;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .color-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .color-box {
+      min-height: 100px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .color-box:hover {
+      transform: rotate(-2deg) scale(1.04);
+    }
+
+    .box-one { background: var(--primary); }
+    .box-two { background: var(--secondary); color: #302611; }
+    .box-three { background: var(--accent); }
+    .box-four { background: var(--dark); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery div {
+      min-height: 150px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .dark-mode {
+      background: linear-gradient(135deg, #17202c, #29384d);
+      color: #f7f2e8;
+    }
+
+    .dark-mode .panel,
+    .dark-mode .playground,
+    .dark-mode .hero-card {
+      background: rgba(23, 32, 44, 0.85);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .dark-mode p,
+    .dark-mode nav a {
+      color: #d8d8d8;
+    }
+
+    .rainbow {
+      animation: rainbowText 2s linear infinite;
+    }
+
+    @keyframes rainbowText {
+      0% { color: #e63946; }
+      20% { color: #f4a261; }
+      40% { color: #2a9d8f; }
+      60% { color: #457b9d; }
+      80% { color: #7b2cbf; }
+      100% { color: #e63946; }
+    }
+
+    .wiggle {
+      animation: wiggle 0.45s ease-in-out 3;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 35px 8%;
+      text-align: center;
+      background: var(--dark);
+      color: white;
+    }
+
+    footer a {
+      color: var(--secondary);
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        align-items: flex-start;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 8px 10px 0 0;
+      }
+
+      .hero {
+        padding-top: 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">From Domain to Deploy</div>
+    <nav>
+      <a href="#learn">Learn</a>
+      <a href="#playground">Playground</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="mainTitle">My First <span>Live Website</span></h1>
+        <p>
+          Welcome to your first real website. This page shows off HTML structure, CSS styling,
+          and JavaScript interactivity. Click the buttons, change the page, and then make it your own.
+        </p>
+        <div class="button-row">
+          <button onclick="changeHeadline()">Change Headline</button>
+          <button class="secondary" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+          <button class="accent" onclick="makeConfetti()">Celebrate</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>What this page teaches</h2>
+        <p>A simple website is made from three major pieces:</p>
+        <ul>
+          <li>HTML creates the structure.</li>
+          <li>CSS makes it look good.</li>
+          <li>JavaScript makes it interactive.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn">
+      <div class="section-heading">
+        <h2>Build it. Break it. Fix it. Launch it.</h2>
+        <p>
+          Try editing the text, colors, links, buttons, icons, and layout. The best way to learn websites
+          is to experiment with real code.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <div class="icon">🏗️</div>
+          <h3>HTML</h3>
+          <p>HTML is the structure of the page: headings, paragraphs, images, links, sections, and buttons.</p>
+        </div>
+        <div class="panel">
+          <div class="icon">🎨</div>
+          <h3>CSS</h3>
+          <p>CSS controls the design: colors, spacing, shadows, fonts, borders, hover effects, and layout.</p>
+        </div>
+        <div class="panel">
+          <div class="icon">✨</div>
+          <h3>JavaScript</h3>
+          <p>JavaScript makes things happen when users click, type, scroll, submit forms, or interact with the page.</p>
+        </div>
+        <div class="panel">
+          <div class="icon">🚀</div>
+          <h3>Deployment</h3>
+          <p>Deployment means putting your site online so other people can visit it from a real domain name.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="playground">
+        <p id="counter">Button clicks: 0</p>
+        <h2 id="magicText">This text can change with JavaScript.</h2>
+        <p>Use these buttons to experiment with basic JavaScript functions.</p>
+
+        <div class="button-row" style="justify-content: center;">
+          <button onclick="changeText()">Change Text</button>
+          <button class="secondary" onclick="changeFont()">Change Font</button>
+          <button class="accent" onclick="toggleRainbow()">Rainbow Text</button>
+          <button onclick="makeBigger()">Make Bigger</button>
+          <button class="secondary" onclick="wiggleText()">Wiggle</button>
+          <button class="accent" onclick="resetPlayground()">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>CSS Color Cards</h2>
+        <p>These boxes use different classes, background colors, border radius, hover effects, and shadows.</p>
+      </div>
+
+      <div class="color-boxes">
+        <div class="color-box box-one">Primary</div>
+        <div class="color-box box-two">Gold</div>
+        <div class="color-box box-three">Accent</div>
+        <div class="color-box box-four">Dark</div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-heading">
+        <h2>Simple Icon Gallery</h2>
+        <p>You do not need fancy tools to start. Even emojis can help you practice grid layouts and visual design.</p>
+      </div>
+
+      <div class="gallery">
+        <div>💻</div>
+        <div>🌎</div>
+        <div>🔐</div>
+        <div>🚀</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Brought to you by
+      <a href="https://fromdomaintodeploy.com" target="_blank" rel="noopener">From Domain to Deploy</a>
+      and
+      <a href="https://bastiontech.org" target="_blank" rel="noopener">BastionTech LLC</a>.
+    </p>
+  </footer>
+
+  <script>
+    let clicks = 0;
+    let currentFont = 0;
+    let currentSize = 1;
+
+    const fonts = [
+      'Arial, Helvetica, sans-serif',
+      'Georgia, serif',
+      'Courier New, monospace',
+      'Trebuchet MS, sans-serif',
+      'Impact, fantasy'
+    ];
+
+    const funTexts = [
+      'I just changed this text with JavaScript!',
+      'Websites are more fun when they move.',
+      'HTML builds it. CSS styles it. JavaScript powers it.',
+      'You are officially editing a real website.',
+      'Small changes can make a big difference.'
+    ];
+
+    const headlines = [
+      'My First Live Website',
+      'I Built This Page Myself',
+      'From Domain to Deploy',
+      'Welcome to My Corner of the Internet',
+      'This Site Is Alive!'
+    ];
+
+    function countClick() {
+      clicks++;
+      document.getElementById('counter').textContent = 'Button clicks: ' + clicks;
+    }
+
+    function changeHeadline() {
+      countClick();
+      const title = document.getElementById('mainTitle');
+      const randomHeadline = headlines[Math.floor(Math.random() * headlines.length)];
+      title.innerHTML = randomHeadline.replace('Live', '<span>Live</span>');
+    }
+
+    function toggleDarkMode() {
+      countClick();
+      document.body.classList.toggle('dark-mode');
+    }
+
+    function changeText() {
+      countClick();
+      const magicText = document.getElementById('magicText');
+      magicText.textContent = funTexts[Math.floor(Math.random() * funTexts.length)];
+    }
+
+    function changeFont() {
+      countClick();
+      currentFont = (currentFont + 1) % fonts.length;
+      document.getElementById('magicText').style.fontFamily = fonts[currentFont];
+    }
+
+    function toggleRainbow() {
+      countClick();
+      document.getElementById('magicText').classList.toggle('rainbow');
+    }
+
+    function makeBigger() {
+      countClick();
+      currentSize += 0.15;
+      document.getElementById('magicText').style.transform = 'scale(' + currentSize + ')';
+    }
+
+    function wiggleText() {
+      countClick();
+      const magicText = document.getElementById('magicText');
+      magicText.classList.remove('wiggle');
+      void magicText.offsetWidth;
+      magicText.classList.add('wiggle');
+    }
+
+    function resetPlayground() {
+      countClick();
+      currentFont = 0;
+      currentSize = 1;
+      const magicText = document.getElementById('magicText');
+      magicText.textContent = 'This text can change with JavaScript.';
+      magicText.style.fontFamily = fonts[0];
+      magicText.style.transform = 'scale(1)';
+      magicText.classList.remove('rainbow', 'wiggle');
+    }
+
+    function makeConfetti() {
+      countClick();
+      const emojis = ['🎉', '✨', '🚀', '⭐', '💻', '🌎'];
+      const confetti = document.createElement('div');
+      confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      confetti.style.position = 'fixed';
+      confetti.style.left = Math.random() * 90 + 'vw';
+      confetti.style.top = '-40px';
+      confetti.style.fontSize = '2rem';
+      confetti.style.zIndex = '999';
+      confetti.style.transition = 'top 1.8s ease, transform 1.8s ease, opacity 1.8s ease';
+      document.body.appendChild(confetti);
+
+      setTimeout(function () {
+        confetti.style.top = '95vh';
+        confetti.style.transform = 'rotate(720deg)';
+        confetti.style.opacity = '0';
+      }, 50);
+
+      setTimeout(function () {
+        confetti.remove();
+      }, 1900);
+    }
+  </script>
+</body>
+</html>
